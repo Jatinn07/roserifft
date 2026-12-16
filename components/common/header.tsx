@@ -66,6 +66,7 @@ export default function Header() {
     >
       <AnnouncementBar collapsed={scrolled} />
       <div
+        data-header-content
         className={`container relative flex items-center justify-between transition-[height] duration-300 ${scrolled ? "h-16" : "h-16 md:h-[72px]"}`}
       >
         <nav
@@ -200,6 +201,7 @@ export default function Header() {
       {menuOpen && (
         <nav
           id="mobile-menu"
+          data-lenis-prevent
           aria-label="Mobile navigation"
           className="max-h-[calc(100dvh-86px)] overflow-y-auto border-t border-line/60 bg-cream/95 px-6 py-4 backdrop-blur-md lg:hidden"
         >
@@ -217,7 +219,7 @@ export default function Header() {
         </nav>
       )}
       {panel && (
-        <div className="absolute right-5 top-full mt-2 max-h-[calc(100dvh-110px)] w-[calc(100%-40px)] max-w-sm overflow-y-auto rounded-card border border-line/70 bg-cream/95 p-6 shadow-sm backdrop-blur-xl md:right-10">
+        <div data-lenis-prevent className="absolute right-5 top-full mt-2 max-h-[calc(100dvh-110px)] w-[calc(100%-40px)] max-w-sm overflow-y-auto rounded-card border border-line/70 bg-cream/95 p-6 shadow-sm backdrop-blur-xl md:right-10">
           <button
             aria-label="Close panel"
             onClick={() => setPanel(null)}

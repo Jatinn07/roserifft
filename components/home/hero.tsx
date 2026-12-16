@@ -7,7 +7,7 @@ export default function Hero() {
       id="home"
       className="relative flex h-svh min-h-[700px] flex-col overflow-hidden md:block md:min-h-[640px]"
     >
-      <div className="relative min-h-0 flex-1 md:absolute md:inset-0">
+      <div className="relative min-h-0 flex-1 md:absolute md:inset-0" data-hero-image>
         <Image
           quality={90}
           src="/home/hero_bg.png"
@@ -30,7 +30,7 @@ export default function Hero() {
           </p>
           <a
             href="#categories"
-            className="mt-6 inline-flex h-12 w-full md:mt-5 md:h-[46px] md:w-[236px] items-center justify-between rounded-xs bg-wine px-7 text-[11px] uppercase text-white transition-colors hover:bg-accent"
+            className="mt-6 inline-flex h-12 w-full md:mt-5 md:h-[46px] md:w-[236px] items-center justify-between overflow-hidden rounded-card bg-wine px-7 text-[11px] uppercase text-white transition-colors hover:bg-accent"
           >
             Explore Collection
             <ArrowRight size={15} strokeWidth={1.4} />

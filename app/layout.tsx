@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import SmoothScroll from "@/components/common/smooth-scroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const montserrat = localFont({
@@ -36,7 +38,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${montserrat.variable} ${bodoni.variable} ${cormorant.variable} antialiased`}
     >
-      <body className={montserrat.className}>{children}</body>
+      <body className={montserrat.className}>
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

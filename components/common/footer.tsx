@@ -43,12 +43,12 @@ export default function Footer() {
       className="container border-t border-line pt-8 lg:border-t-0 lg:pt-12"
     >
       <div className="grid gap-8 pb-8 sm:grid-cols-[auto_1fr] xl:grid-cols-[160px_minmax(0,1fr)_260px] xl:gap-10 xl:pb-10">
-        <div className="flex items-start justify-center sm:justify-start xl:border-r xl:border-line xl:pr-8">
+        <div className="flex items-start justify-center sm:justify-start xl:border-r xl:border-line xl:pr-8" data-reveal>
           <Logo footer />
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:col-span-2 sm:row-start-2 sm:grid-cols-4 xl:col-span-1 xl:row-start-auto">
           {groups.map((group) => (
-            <div key={group.title}>
+            <div key={group.title} data-reveal>
               <h2 className="mb-5 text-[11px] font-semibold uppercase text-accent">
                 {group.title}
               </h2>
@@ -68,7 +68,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="flex w-full max-w-[260px] flex-col gap-5 justify-self-center sm:col-start-2 sm:row-start-1 sm:justify-self-end xl:col-start-auto xl:row-start-auto xl:max-w-none xl:border-l xl:border-line xl:pl-8">
-          <div className="grid w-full grid-cols-4 gap-2 text-accent">
+          <div className="grid w-full grid-cols-4 gap-2 text-accent" data-reveal>
             <a
               href="https://www.instagram.com/roserift/"
               target="_blank"
@@ -109,6 +109,7 @@ export default function Footer() {
           <div
             className="grid w-full grid-cols-4 gap-2"
             aria-label="Payment methods"
+            data-reveal
           >
             <span className="flex h-8 items-center justify-center rounded-[5px] border border-line bg-white px-1 text-[11px] font-semibold text-blue-900">
               VISA

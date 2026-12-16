@@ -24,6 +24,10 @@ html {
   scroll-padding-top: 80px;
 }
 
+html.lenis {
+  scroll-behavior: auto;
+}
+
 body {
   background: var(--color-blush);
   color: var(--color-ink);
