@@ -1,19 +1,17 @@
-import Image from "next/image";
+import BannerImage from "@/components/common/banner-image";
 import SectionLabel from "@/components/common/section-label";
 
 export default function Craftsmanship() {
   return (
     <section
       id="craftsmanship"
-      className="relative flex h-[340px] items-start pt-8 md:h-[300px] md:items-center md:pt-0 overflow-hidden"
+      className="relative flex h-[clamp(320px,100vw,520px)] items-start pt-8 md:h-[300px] md:items-center md:pt-0 overflow-hidden"
     >
-      <Image
-        quality={90}
+      <BannerImage
         src="/home/craftmenship_bg.png"
+        mobileSrc="/home/craftmenship_mobile.png"
         alt="An artisan carefully setting a gemstone by hand beside burgundy silk"
-        fill
-        sizes="(max-width: 767px) 1320px, 100vw"
-        className="object-cover object-[66%_center] md:object-center"
+        className="object-cover object-bottom md:object-center"
       />
       <div className="absolute inset-0 bg-linear-to-r from-wine/35 to-transparent md:hidden" />
       <div className="container relative" data-reveal>

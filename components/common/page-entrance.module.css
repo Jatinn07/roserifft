@@ -1,0 +1,83 @@
+@media (prefers-reduced-motion: no-preference) {
+  .homeImage,
+  .contactImage {
+    animation: image-in 1.2s ease-out backwards;
+  }
+
+  .homeHeader [data-header-content] > * {
+    --entrance-y: -8px;
+    animation: content-in 0.7s ease-out backwards;
+  }
+
+  .homeHeader [data-header-content] > :nth-child(2) { animation-delay: 0.06s; }
+  .homeHeader [data-header-content] > :nth-child(3) { animation-delay: 0.12s; }
+  .homeHeader [data-header-content] > :nth-child(4) { animation-delay: 0.18s; }
+
+  .homeContent > :not(a) {
+    --entrance-y: 28px;
+    animation: content-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
+  }
+
+  .homeContent > :nth-child(2) { animation-delay: 0.36s; }
+
+  .homeContent > a {
+    --entrance-y: 18px;
+    animation: content-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.52s backwards;
+  }
+
+  .contactIntro > * {
+    --entrance-y: 20px;
+    animation: content-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .contactIntro > :nth-child(2) { animation-delay: 0.12s; }
+  .contactIntro > :nth-child(3) { animation-delay: 0.24s; }
+}
+
+@keyframes image-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes content-in {
+  from { opacity: 0; transform: translateY(var(--entrance-y)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.homeShade {
+  background: linear-gradient(180deg, rgb(255 242 240 / 20%), transparent 35%), linear-gradient(0deg, rgb(57 5 16 / 18%), transparent 20%);
+}
+
+@media (max-width: 767px) and (max-height: 660px) and (orientation: portrait) {
+  .homeCopy { padding-top: 100px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .homeContent > h1 { font-size: clamp(30px, 9vw, 38px); }
+  .homeContent > p { font-size: 18px; }
+}
+
+@media (max-height: 600px) and (orientation: landscape) and (max-width: 1023px) {
+  .homeShade { display: none; }
+  .homePhoto { object-position: right top; }
+  .homeCopy { height: 100%; padding-top: 96px; padding-bottom: 12px; }
+  .homeContent { display: block; height: auto; width: 55%; margin-block: auto; }
+  .homeContent > h1 { font-size: clamp(28px, 8svh, 44px); }
+  .homeContent > p { margin-top: 4px; font-size: 17px; line-height: 1.2; }
+  .homeContent > a { margin-top: 12px; height: 40px; padding-inline: 16px; }
+}
+
+@media (max-height: 600px) {
+  .contactHero { padding-top: 104px; padding-bottom: 16px; }
+  .contactIntro > h1 { margin-top: 10px; font-size: clamp(26px, 6svh, 36px); }
+  .contactIntro > p:last-child { margin-top: 10px; font-size: 11px; line-height: 18px; }
+  .contactGrid > div:first-child > p { margin-top: 12px; font-size: 10px; line-height: 16px; }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .contactGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 24px; }
+}
+
+@media (max-height: 400px) and (orientation: landscape) {
+  .contactHero { padding-top: 96px; padding-bottom: 12px; }
+  .contactIntro > h1 { margin-top: 8px; font-size: 24px; }
+  .contactIntro > p:last-child { margin-top: 8px; font-size: 10px; line-height: 15px; }
+  .contactGrid > div:first-child > p { margin-top: 8px; font-size: 9px; line-height: 13px; }
+}

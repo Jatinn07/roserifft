@@ -1,37 +1,41 @@
-import { FacebookIcon, InstagramIcon, YoutubeIcon } from "./social-icons";
+import { InstagramIcon } from "./social-icons";
 import Logo from "./logo";
+import { storeInfo } from "@/lib/store-info";
 
 const groups = [
   {
     title: "Shop",
     links: [
-      { name: "New In", href: "#new-arrivals" },
-      { name: "Collections", href: "#categories" },
-      { name: "Bestsellers", href: "#most-loved" },
+      { name: "New In", href: "/collections?edit=new-arrivals" },
+      { name: "Collections", href: "/collections" },
+      { name: "Bestsellers", href: "/collections?edit=most-loved" },
+      { name: "Wishlist", href: "/wishlist" },
     ],
   },
   {
     title: "Help",
     links: [
-      { name: "Contact", href: "https://www.instagram.com/roserift/" },
-      { name: "FAQs", href: "#faq" },
-      { name: "Shipping", href: "#faq-question-2" },
+      { name: "Contact", href: "/contact" },
+      { name: "FAQs", href: "/#faq" },
+      { name: "Shipping", href: "/#faq-question-2" },
+      { name: storeInfo.email, href: `mailto:${storeInfo.email}` },
+      { name: storeInfo.phone, href: storeInfo.phoneHref },
     ],
   },
   {
     title: "About",
     links: [
-      { name: "Our Story", href: "#craftsmanship" },
-      { name: "Journal", href: "#craftsmanship" },
-      { name: "Careers", href: "https://www.instagram.com/roserift/" },
+      { name: "Our Story", href: "/#craftsmanship" },
+      { name: "Get in Touch", href: "/contact" },
+      { name: "Instagram", href: "https://www.instagram.com/roserift/" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { name: "Privacy", href: "#faq" },
-      { name: "Terms", href: "#faq" },
-      { name: "Returns", href: "#faq-question-0" },
+      { name: "Privacy", href: "/privacy-policy" },
+      { name: "Terms", href: "/terms-and-conditions" },
+      { name: "Returns", href: "/returns-policy" },
     ],
   },
 ];
@@ -42,8 +46,11 @@ export default function Footer() {
       id="footer"
       className="container border-t border-line pt-8 lg:border-t-0 lg:pt-12"
     >
-      <div className="grid gap-8 pb-8 sm:grid-cols-[auto_1fr] xl:grid-cols-[160px_minmax(0,1fr)_260px] xl:gap-10 xl:pb-10">
-        <div className="flex items-start justify-center sm:justify-start xl:border-r xl:border-line xl:pr-8" data-reveal>
+      <div className="grid gap-8 pb-8 sm:grid-cols-[auto_1fr] xl:grid-cols-[160px_minmax(0,1fr)_64px] xl:gap-10 xl:pb-10">
+        <div
+          className="flex items-start justify-center sm:justify-start xl:border-r xl:border-line xl:pr-8"
+          data-reveal
+        >
           <Logo footer />
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:col-span-2 sm:row-start-2 sm:grid-cols-4 xl:col-span-1 xl:row-start-auto">
@@ -67,66 +74,20 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <div className="flex w-full max-w-[260px] flex-col gap-5 justify-self-center sm:col-start-2 sm:row-start-1 sm:justify-self-end xl:col-start-auto xl:row-start-auto xl:max-w-none xl:border-l xl:border-line xl:pl-8">
-          <div className="grid w-full grid-cols-4 gap-2 text-accent" data-reveal>
+        <div className="flex justify-self-center sm:col-start-2 sm:row-start-1 sm:justify-self-end xl:col-start-auto xl:row-start-auto xl:border-l xl:border-line xl:pl-5">
+          <div
+            className="flex text-accent"
+            data-reveal
+          >
             <a
               href="https://www.instagram.com/roserift/"
               target="_blank"
               rel="noreferrer"
               aria-label="Rose Rift on Instagram"
-              className="flex h-8 items-center justify-center"
+              className="flex size-11 items-center justify-center"
             >
               <InstagramIcon size={20} strokeWidth={1.5} />
             </a>
-            <a
-              href="https://www.facebook.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Facebook"
-              className="flex h-8 items-center justify-center"
-            >
-              <FacebookIcon size={18} strokeWidth={1.5} fill="currentColor" />
-            </a>
-            <a
-              href="https://www.pinterest.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Pinterest"
-              className="flex h-8 items-center justify-center"
-            >
-              <span className="flex size-5 items-center justify-center rounded-full border border-accent font-display text-lg italic leading-none">p</span>
-            </a>
-            <a
-              href="https://www.youtube.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="YouTube"
-              className="flex h-8 items-center justify-center"
-            >
-              <YoutubeIcon size={21} strokeWidth={1.5} />
-            </a>
-          </div>
-          <div
-            className="grid w-full grid-cols-4 gap-2"
-            aria-label="Payment methods"
-            data-reveal
-          >
-            <span className="flex h-8 items-center justify-center rounded-[5px] border border-line bg-white px-1 text-[11px] font-semibold text-blue-900">
-              VISA
-            </span>
-            <span
-              aria-label="Mastercard"
-              className="flex h-8 items-center justify-center rounded-[5px] border border-line bg-white px-1"
-            >
-              <span className="size-[17px] rounded-full bg-red-600" />
-              <span className="-ml-1.5 size-[17px] rounded-full bg-amber-400/90" />
-            </span>
-            <span className="flex h-8 items-center justify-center rounded-[5px] border border-line bg-white px-1 text-[11px] font-semibold">
-              Pay
-            </span>
-            <span className="flex h-8 items-center justify-center rounded-[5px] border border-line bg-white px-1 text-[11px] font-semibold text-gray-600">
-              G Pay
-            </span>
           </div>
         </div>
       </div>

@@ -7,12 +7,12 @@ const questions = [
   {
     question: "What is your return policy?",
     answer:
-      "Please contact Rose Rift before returning an item to confirm its eligibility and the return process.",
+      "Contact Customer Care within 7 days of delivery for an eligible unused-item return. Hygiene and custom-item restrictions apply to change-of-mind returns; your statutory rights remain protected. See our Returns & Cancellations policy for the full process.",
   },
   {
     question: "Do you offer international shipping?",
     answer:
-      "Please contact Rose Rift with your delivery country to confirm shipping availability.",
+      "Website checkout currently accepts Indian delivery addresses. Contact Customer Care before placing an order for another country.",
   },
   {
     question: "How long does delivery take?",

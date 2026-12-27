@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import BannerImage from "@/components/common/banner-image";
 import { ArrowRight } from "lucide-react";
 import CarouselControls from "@/components/common/carousel-controls";
 import ProductCard from "@/components/common/product-card";
@@ -15,14 +16,12 @@ export default function NewArrivals() {
       id="new-arrivals"
       className="relative overflow-hidden lg:h-[300px]"
     >
-      <div className="relative h-[280px] lg:hidden">
-        <Image
-          quality={90}
+      <div className="relative aspect-[2185/1597] md:aspect-[3061/819] lg:hidden">
+        <BannerImage
           src="/home/newarr_bg.png"
+          mobileSrc="/home/newarr_mobile.png"
           alt="Statement earrings and jewellery on ivory silk"
-          fill
-          sizes="1050px"
-          className="object-cover object-[8%_center] lg:object-left"
+          className="object-cover object-center"
         />
       </div>
       <Image
