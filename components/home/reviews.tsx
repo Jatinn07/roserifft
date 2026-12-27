@@ -139,7 +139,7 @@ export default function Reviews() {
               aria-label="Previous review"
               aria-controls="review-content"
               onClick={() => setActive((active) => (active + reviews.length - 1) % reviews.length)}
-              className="flex size-7 items-center justify-center text-accent transition-transform hover:-translate-x-0.5"
+              className="flex size-11 items-center justify-center text-accent transition-transform lg:size-7 hover:-translate-x-0.5"
             >
               <ArrowLeft size={16} strokeWidth={1.4} />
             </button>
@@ -148,7 +148,7 @@ export default function Reviews() {
               aria-label="Next review"
               aria-controls="review-content"
               onClick={() => setActive((active) => (active + 1) % reviews.length)}
-              className="flex size-7 items-center justify-center text-accent transition-transform hover:translate-x-0.5"
+              className="flex size-11 items-center justify-center text-accent transition-transform lg:size-7 hover:translate-x-0.5"
             >
               <ArrowRight size={16} strokeWidth={1.4} />
             </button>

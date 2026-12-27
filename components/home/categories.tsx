@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const categories = [
@@ -16,10 +17,10 @@ export default function Categories() {
       className="container grid grid-cols-2 gap-3 pt-10 md:gap-5 lg:grid-cols-4"
     >
       {categories.map((category) => (
-        <a
+        <Link
           key={category.name}
           id={category.name.toLowerCase()}
-          href="#most-loved"
+          href={`/collections?category=${category.name.toLowerCase()}`}
           className="group relative aspect-[305/380] overflow-hidden rounded-card"
           data-reveal
         >
@@ -40,7 +41,7 @@ export default function Categories() {
               <ArrowRight size={22} strokeWidth={1.3} />
             </span>
           </div>
-        </a>
+        </Link>
       ))}
     </section>
   );

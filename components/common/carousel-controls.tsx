@@ -21,7 +21,7 @@ export default function CarouselControls({
         aria-label="Previous products"
         aria-controls={controls}
         onClick={() => onSelect((active + count - 1) % count)}
-        className="flex size-7 items-center justify-center text-ink transition-transform hover:-translate-x-0.5"
+        className="flex size-11 items-center justify-center text-ink transition-transform hover:-translate-x-0.5 lg:size-7"
       >
         <ArrowLeft size={15} strokeWidth={1.5} />
       </button>
@@ -36,7 +36,7 @@ export default function CarouselControls({
         aria-label="Next products"
         aria-controls={controls}
         onClick={() => onSelect((active + 1) % count)}
-        className="flex size-7 items-center justify-center text-ink transition-transform hover:translate-x-0.5"
+        className="flex size-11 items-center justify-center text-ink transition-transform hover:translate-x-0.5 lg:size-7"
       >
         <ArrowRight size={15} strokeWidth={1.5} />
       </button>

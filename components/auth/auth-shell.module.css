@@ -1,0 +1,183 @@
+.shell {
+  --auth-control: 46px;
+  --auth-gap: 12px;
+}
+
+.panel {
+  padding-block: 20px;
+}
+
+.brand {
+  height: 56px;
+}
+
+.form {
+  min-height: 0;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+}
+
+.heading {
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.intro {
+  margin-block: 10px 20px;
+}
+
+.form fieldset {
+  display: grid;
+  gap: var(--auth-gap);
+}
+
+.form fieldset > * {
+  margin-block: 0;
+}
+
+.form fieldset > h2,
+.form fieldset > p {
+  grid-column: 1 / -1;
+}
+
+.form input:not([type="checkbox"]) {
+  height: var(--auth-control);
+  min-height: var(--auth-control);
+  margin-top: 5px;
+  padding-block: 6px;
+}
+
+.form label > span:has(input[type="tel"]) {
+  min-height: var(--auth-control);
+  margin-top: 5px;
+}
+
+.form label > span:has(input[type="tel"]) > span,
+.form label > span:has(input[type="tel"]) > input {
+  min-height: var(--auth-control);
+  margin-top: 0;
+}
+
+.form label button {
+  height: var(--auth-control);
+  width: var(--auth-control);
+}
+
+.form button[type="submit"],
+.form [data-auth-social] > button {
+  min-height: var(--auth-control);
+}
+
+.form button[type="submit"] {
+  margin-top: 16px;
+}
+
+.form [data-auth-social] {
+  margin-bottom: 16px;
+}
+
+.form [data-auth-social] > div {
+  margin-top: 12px;
+}
+
+.form > p:last-child {
+  margin-top: 16px;
+}
+
+.form [role="alert"] {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-height: 760px) {
+  .shell {
+    --auth-control: 40px;
+    --auth-gap: 10px;
+  }
+
+  .panel {
+    padding-block: 12px;
+  }
+
+  .brand {
+    height: 40px;
+  }
+
+  .heading {
+    margin-bottom: 18px;
+    font-size: 36px;
+  }
+
+  .intro {
+    display: none;
+  }
+}
+
+@media (max-height: 600px) {
+  .shell {
+    --auth-control: 36px;
+    --auth-gap: 8px;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+
+  .heading {
+    margin-bottom: 12px;
+    font-size: 30px;
+  }
+
+  .form button[type="submit"],
+  .form > p:last-child {
+    margin-top: 10px;
+  }
+
+  .form [data-auth-social] {
+    margin-bottom: 10px;
+  }
+
+  .form [data-auth-social] > div {
+    margin-top: 8px;
+  }
+}
+
+@media (max-height: 440px) {
+  .shell {
+    --auth-control: 32px;
+    --auth-gap: 6px;
+  }
+
+  .panel {
+    padding-block: 10px;
+  }
+
+  .brand,
+  .form [data-auth-social] > div {
+    display: none;
+  }
+
+  .heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .form > p:last-child {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 480px) and (max-height: 600px) {
+  .form fieldset[data-auth-grid] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

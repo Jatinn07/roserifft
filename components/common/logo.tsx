@@ -8,13 +8,13 @@ export default function Logo({ footer = false }: { footer?: boolean }) {
         quality={90}
         src="/common/logo.png"
         alt="Rose Rift"
-        width={1024}
-        height={1024}
-        sizes={footer ? "112px" : "56px"}
+        width={823}
+        height={185}
+        sizes={footer ? "112px" : "(min-width: 768px) 120px, (min-width: 640px) 112px, (max-width: 328px) 72px, (max-width: 352px) calc(100vw - 256px), 96px"}
         className={
           footer
             ? "size-28 object-contain"
-            : "size-12 object-contain md:size-14"
+            : "h-auto w-[clamp(72px,calc(100vw-256px),96px)] object-contain sm:w-28 md:w-30"
         }
       />
     </Link>

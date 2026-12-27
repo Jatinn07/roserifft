@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import SmoothScroll from "@/components/common/smooth-scroll";
+import { ClerkProvider } from "@clerk/nextjs";
+import { clerkEnabled } from "@/lib/auth-config";
+import { CartProvider } from "@/components/common/cart-provider";
+import OrderSessionProvider from "@/components/auth/order-session-provider";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -33,6 +37,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const content = <CartProvider><OrderSessionProvider enabled={clerkEnabled}>{children}</OrderSessionProvider></CartProvider>;
   return (
     <html
       lang="en"
@@ -40,7 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={montserrat.className}>
         <SmoothScroll />
-        {children}
+        {clerkEnabled ? (
+          <ClerkProvider signInUrl="/sign-in" signUpUrl="/sign-up" appearance={{ variables: { colorPrimary: "#390510", colorBackground: "#fff2f0", colorForeground: "#35191e", borderRadius: "8px", fontFamily: "var(--font-montserrat), sans-serif" } }}>{content}</ClerkProvider>
+        ) : content}
       </body>
     </html>
   );

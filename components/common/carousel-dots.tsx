@@ -19,8 +19,8 @@ export default function CarouselDots({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-px top-2 h-1 w-3.5 rounded-full bg-accent transition-transform duration-400 ease-in-out motion-reduce:transition-none"
-        style={{ transform: `translateX(${active * 16}px)` }}
+        className="pointer-events-none absolute inset-y-0 left-1 my-auto h-1 w-3.5 rounded-full bg-accent transition-[left] duration-400 ease-in-out motion-reduce:transition-none lg:left-px"
+        style={{ left: `calc(${active} * (100% / ${count}) + (100% / ${count} - 14px) / 2)` }}
       />
       {Array.from({ length: count }, (_, index) => (
         <button
@@ -30,7 +30,7 @@ export default function CarouselDots({
           aria-current={active === index ? "true" : undefined}
           aria-controls={controls}
           onClick={() => onSelect(index)}
-          className="flex h-5 w-4 items-center justify-center"
+          className="flex h-11 w-6 items-center justify-center lg:h-5 lg:w-4"
         >
           <span
             aria-hidden="true"

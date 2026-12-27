@@ -24,6 +24,12 @@ html {
   scroll-padding-top: 80px;
 }
 
+html:has([data-account-viewport]),
+body:has([data-account-viewport]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 html.lenis {
   scroll-behavior: auto;
 }
@@ -53,6 +59,15 @@ summary {
 ::selection {
   background: var(--color-accent);
   color: var(--color-cream);
+}
+
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    min-width: 0;
+    font-size: 16px;
+  }
 }
 
 @utility container {

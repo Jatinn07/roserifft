@@ -22,6 +22,7 @@ export default function SmoothScroll() {
 
       lenis = new Lenis({
         anchors: true,
+        stopInertiaOnNavigate: true,
         duration: 1.35,
         lerp: 0,
         wheelMultiplier: 1.15,
